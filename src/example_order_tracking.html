@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order Tracking</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#F0EEE9","background-dark": "#101922",
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#1C2936",
+                        "text-main": "#111418",
+                        "text-secondary": "#617589",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }.no-scrollbar {
+            -ms-overflow-style: none;scrollbar-width: none;}
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="relative flex h-full min-h-screen w-full flex-col bg-background-light dark:bg-background-dark font-display text-text-main dark:text-white overflow-x-hidden pb-24">
+<div class="sticky top-0 z-20 bg-surface-light dark:bg-surface-dark shadow-sm">
+<div class="flex items-center px-4 py-3 justify-between">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer text-text-main dark:text-white">
+<span class="material-symbols-outlined">menu</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Order Tracking</h2>
+<div class="flex w-10 items-center justify-end">
+<button class="flex size-10 cursor-pointer items-center justify-center overflow-hidden rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<div class="size-8 rounded-full bg-center bg-cover bg-no-repeat" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDzqbGK9RAs1dqb-NvNlbbRMB90q-MPMi5mdXFLce8AIrzZ3A8UHeZdwZ_BAcE1DPjHjtMcMnAuSokdhEiocygoZu7-HWKRuc9yDCWRN7c2g8XPhEvko_-pwW9TAWLIQvTsdw2ULABWL5cqF3eR9p3dApfHkH4IQV8dMg_DJlOUFMy5ab95plz6fUOiDWPirXxcEatHlg_L6wAVsYXpZ1k6c4Q-nrUbF4ovKUEQtsdy5F2RETOLhj6vX_JRFGxbiFWeDggPb5vXCCQ");'></div>
+</button>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-6 p-4">
+<div class="flex flex-col rounded-2xl bg-surface-light dark:bg-surface-dark shadow-[0_2px_8px_rgba(0,0,0,0.08)] overflow-hidden">
+<div class="flex items-center justify-between border-b border-[#e5e7eb] dark:border-gray-700 p-4">
+<div class="flex flex-col">
+<span class="text-xs font-bold uppercase tracking-wider text-primary">Highest Priority</span>
+<span class="text-lg font-bold text-text-main dark:text-white">Order #1234</span>
+</div>
+<div class="rounded-full bg-red-100 px-3 py-1 text-xs font-bold text-red-700 dark:bg-red-900/30 dark:text-red-300">
+                URGENT
+            </div>
+</div>
+<div class="flex flex-col">
+<div class="flex flex-col items-center justify-center pt-8 pb-6 px-4">
+<p class="text-xs font-bold uppercase tracking-widest text-text-secondary dark:text-gray-400 mb-2">Scheduled Pickup</p>
+<div class="flex items-baseline gap-1">
+<span class="text-6xl font-black text-text-main dark:text-white tracking-tighter leading-none">17:30</span>
+<span class="text-xl font-bold text-text-secondary dark:text-gray-400">PM</span>
+</div>
+<div class="mt-3 flex items-center gap-2 rounded-full bg-background-light dark:bg-white/5 px-4 py-1.5">
+<span class="material-symbols-outlined text-[16px] text-text-secondary dark:text-gray-400">calendar_today</span>
+<span class="text-sm font-bold text-text-main dark:text-gray-200">Today, Oct 24</span>
+</div>
+</div>
+<div class="bg-background-light/50 dark:bg-black/20 border-y border-[#e5e7eb] dark:border-gray-700 py-5 px-4">
+<div class="flex flex-col items-center gap-3">
+<div class="flex items-center gap-2 text-primary dark:text-blue-400">
+<span class="material-symbols-outlined text-[20px]">timelapse</span>
+<p class="text-xs font-bold uppercase tracking-wide">Time Left</p>
+</div>
+<div class="flex gap-2 sm:gap-4 w-full justify-center">
+<div class="flex flex-col items-center gap-1">
+<div class="flex size-14 sm:size-16 items-center justify-center rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 shadow-sm">
+<p class="text-2xl font-black leading-tight tracking-[-0.015em] text-text-main dark:text-white">00</p>
+</div>
+<p class="text-[10px] font-bold uppercase tracking-wide text-text-secondary dark:text-gray-400">Hours</p>
+</div>
+<div class="flex flex-col items-center justify-start pt-2">
+<span class="text-2xl font-bold text-gray-300 dark:text-gray-600">:</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="flex size-14 sm:size-16 items-center justify-center rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 shadow-sm">
+<p class="text-2xl font-black leading-tight tracking-[-0.015em] text-text-main dark:text-white">45</p>
+</div>
+<p class="text-[10px] font-bold uppercase tracking-wide text-text-secondary dark:text-gray-400">Minutes</p>
+</div>
+<div class="flex flex-col items-center justify-start pt-2">
+<span class="text-2xl font-bold text-gray-300 dark:text-gray-600">:</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="flex size-14 sm:size-16 items-center justify-center rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 shadow-sm">
+<p class="text-2xl font-black leading-tight tracking-[-0.015em] text-primary">12</p>
+</div>
+<p class="text-[10px] font-bold uppercase tracking-wide text-text-secondary dark:text-gray-400">Seconds</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4 p-4 pt-4">
+<div class="flex items-start gap-4">
+<div class="size-16 shrink-0 rounded-lg bg-gray-100 bg-center bg-cover bg-no-repeat" data-alt="Pile of neatly folded colorful clothes" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA8AJqP-nCXKRNxv7lBQBUFSK_mlepaWHf7ZRG-4cuYSIqV8PBFJEYavdV94BcIIi277kM1hyG_9yYM8t3lErGkbJWRpkQ0yJr2IVvLpeqMMbD-gmQj6-3CI6HIRZEZ3mxvPrzsEOo7LEIXhgJyIyF4Y80OFNfRQ5JhfDgMf54b4b2GKN2uZsqLOLuLjHQUTZQatPsN5_QxK2tajoTkkzzPWnuMg7ocE4NzokGFrNfhCTnnM34rtN0FwM_Wn8ShexbdGf06wWyWV4Q");'></div>
+<div class="flex flex-col gap-1">
+<p class="text-base font-bold text-text-main dark:text-white">Premium Wash &amp; Fold</p>
+<p class="text-sm text-text-secondary dark:text-gray-400">5kg • 3 Shirts, 2 Pants, 1 Jacket</p>
+</div>
+</div>
+<button class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary hover:bg-primary/90 py-3 text-base font-bold text-white shadow-lg shadow-primary/20 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px]">local_laundry_service</span>
+<span>Start Washing</span>
+</button>
+</div>
+</div>
+<div>
+<h3 class="text-xl font-bold leading-tight tracking-tight text-text-main dark:text-white mb-4">Upcoming Queue</h3>
+<div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-2">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-text-main px-4 transition-colors">
+<p class="text-sm font-medium leading-normal text-white">All Orders</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 px-4 transition-colors hover:bg-gray-50 dark:hover:bg-gray-800">
+<p class="text-sm font-medium leading-normal text-text-main dark:text-gray-300">To Wash</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 px-4 transition-colors hover:bg-gray-50 dark:hover:bg-gray-800">
+<p class="text-sm font-medium leading-normal text-text-main dark:text-gray-300">Drying</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 px-4 transition-colors hover:bg-gray-50 dark:hover:bg-gray-800">
+<p class="text-sm font-medium leading-normal text-text-main dark:text-gray-300">Ready</p>
+</button>
+</div>
+<div class="flex flex-col gap-3">
+<div class="group relative flex items-center justify-between rounded-xl bg-surface-light dark:bg-surface-dark p-3 shadow-sm transition-all active:scale-[0.99]">
+<div class="flex items-center gap-3">
+<div class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400">
+<span class="material-symbols-outlined">water_drop</span>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-bold text-text-main dark:text-white">Order #1235 <span class="text-xs font-normal text-text-secondary dark:text-gray-500">• John D.</span></p>
+<p class="text-xs font-medium text-text-secondary dark:text-gray-400">Express Service • 2kg</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="flex items-center gap-1 rounded-md bg-orange-50 px-2 py-1 text-xs font-bold text-orange-700 dark:bg-orange-900/20 dark:text-orange-300">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                        2h left
+                    </div>
+<span class="text-[10px] font-medium text-text-secondary dark:text-gray-500">To Wash</span>
+</div>
+</div>
+<div class="group relative flex items-center justify-between rounded-xl bg-surface-light dark:bg-surface-dark p-3 shadow-sm transition-all active:scale-[0.99]">
+<div class="flex items-center gap-3">
+<div class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400">
+<span class="material-symbols-outlined">mode_fan</span>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-bold text-text-main dark:text-white">Order #1236 <span class="text-xs font-normal text-text-secondary dark:text-gray-500">• Sarah M.</span></p>
+<p class="text-xs font-medium text-text-secondary dark:text-gray-400">Standard Wash • 8kg</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="flex items-center gap-1 rounded-md bg-blue-50 px-2 py-1 text-xs font-bold text-blue-700 dark:bg-blue-900/20 dark:text-blue-300">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                        4h left
+                    </div>
+<span class="text-[10px] font-medium text-text-secondary dark:text-gray-500">Drying</span>
+</div>
+</div>
+<div class="group relative flex items-center justify-between rounded-xl bg-surface-light dark:bg-surface-dark p-3 shadow-sm transition-all active:scale-[0.99]">
+<div class="flex items-center gap-3">
+<div class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-bold text-text-main dark:text-white">Order #1237 <span class="text-xs font-normal text-text-secondary dark:text-gray-500">• Mike R.</span></p>
+<p class="text-xs font-medium text-text-secondary dark:text-gray-400">Dry Clean • 3 Items</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="flex items-center gap-1 rounded-md bg-green-50 px-2 py-1 text-xs font-bold text-green-700 dark:bg-green-900/20 dark:text-green-300">
+                        Ready
+                    </div>
+<span class="text-[10px] font-medium text-text-secondary dark:text-gray-500">Pickup Today</span>
+</div>
+</div>
+<div class="group relative flex items-center justify-between rounded-xl bg-surface-light dark:bg-surface-dark p-3 shadow-sm transition-all active:scale-[0.99] opacity-60">
+<div class="flex items-center gap-3">
+<div class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400">
+<span class="material-symbols-outlined">hourglass_empty</span>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-bold text-text-main dark:text-white">Order #1238 <span class="text-xs font-normal text-text-secondary dark:text-gray-500">• Emily W.</span></p>
+<p class="text-xs font-medium text-text-secondary dark:text-gray-400">Blankets • 2 Pcs</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="flex items-center gap-1 rounded-md bg-gray-100 px-2 py-1 text-xs font-bold text-gray-700 dark:bg-gray-800 dark:text-gray-300">
+                        Tomorrow
+                    </div>
+<span class="text-[10px] font-medium text-text-secondary dark:text-gray-500">Received</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="fixed bottom-0 left-0 right-0 z-30 flex h-20 items-center justify-around border-t border-[#e5e7eb] bg-surface-light dark:bg-surface-dark dark:border-gray-800 px-2 pb-5 pt-2 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center gap-1 p-2 text-primary" href="#">
+<span class="material-symbols-outlined filled">list_alt</span>
+<span class="text-[10px] font-bold">Orders</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-text-secondary dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-[10px] font-medium">History</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-text-secondary dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] font-medium">Inventory</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-text-secondary dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</a>
+</div>
+
+</body></html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Member Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "cloud-dancer": "#F0EEE9", // Custom requested color
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem", 
+                        "xl": "0.75rem", 
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }.no-scrollbar {
+            -ms-overflow-style: none;scrollbar-width: none;}.material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-cloud-dancer dark:bg-background-dark text-[#111418] dark:text-white font-display min-h-screen flex flex-col overflow-x-hidden">
+<header class="sticky top-0 z-20 flex items-center justify-between px-4 py-4 bg-cloud-dancer/90 dark:bg-background-dark/90 backdrop-blur-md">
+<h1 class="text-xl font-bold tracking-tight text-[#111418] dark:text-white">Member Management</h1>
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[#111418] dark:text-white">filter_list</span>
+</button>
+</header>
+<main class="flex-1 flex flex-col gap-4 pb-48">
+<div class="px-4">
+<div class="relative flex items-center w-full h-12 rounded-xl bg-white dark:bg-[#1A2633] shadow-sm ring-1 ring-black/5 dark:ring-white/10 overflow-hidden">
+<div class="grid place-items-center h-full w-12 text-[#617589] dark:text-gray-400">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="peer h-full w-full border-none bg-transparent p-0 pr-4 text-[#111418] dark:text-white placeholder-[#617589] focus:ring-0 sm:text-sm" id="search" placeholder="Search by name or phone..." type="text"/>
+</div>
+</div>
+<div class="flex gap-2 px-4 overflow-x-auto no-scrollbar pb-2">
+<button class="flex h-9 shrink-0 items-center justify-center rounded-full bg-primary px-4 shadow-sm shadow-primary/30 transition-transform active:scale-95">
+<span class="text-white text-sm font-medium">All Members</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center rounded-full bg-white dark:bg-[#1A2633] border border-transparent dark:border-white/10 px-4 transition-transform active:scale-95 hover:bg-gray-50 dark:hover:bg-[#233040]">
+<span class="text-[#111418] dark:text-gray-200 text-sm font-medium">Active</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center rounded-full bg-white dark:bg-[#1A2633] border border-transparent dark:border-white/10 px-4 transition-transform active:scale-95 hover:bg-gray-50 dark:hover:bg-[#233040]">
+<span class="text-[#111418] dark:text-gray-200 text-sm font-medium">Expired</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center rounded-full bg-white dark:bg-[#1A2633] border border-transparent dark:border-white/10 px-4 transition-transform active:scale-95 hover:bg-gray-50 dark:hover:bg-[#233040]">
+<span class="text-[#111418] dark:text-gray-200 text-sm font-medium">Pending</span>
+</button>
+</div>
+<div class="flex flex-col gap-3 px-4">
+<div class="group relative flex flex-col gap-3 rounded-xl bg-white dark:bg-[#1A2633] p-4 shadow-sm ring-1 ring-black/5 dark:ring-white/10 transition-all hover:shadow-md">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-gray-100">
+<img alt="Portrait of Jane Doe" class="h-full w-full object-cover" data-alt="Portrait of a woman with curly hair smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwEfuOVLUhRMcoB-f5I5NYoLEkflaiNGrPYNjmaeASrBLUSAEVRSnlSpFXdZMGmIDsElJE3gwwmT1zW1hQmIAlZZYCg2A8Cmn3YiqHlYeo_UEZpNioKjt3YF9-_Ray-rY97TPgTNPnYOqRBkbChp8JJ7wpHjLKWbxr6ZDwgWl18SM0cvRcQtrmjRFzojVHbwa_yQy70xVYFSbUt5dJw0UNhIzoTKeKbUSsoEoDQ49PTvP-xT4PrMSnn384PF-dEUb1uv6dpHLfa3w"/>
+</div>
+<div class="flex flex-col">
+<h3 class="text-base font-bold text-[#111418] dark:text-white leading-tight">Jane Doe</h3>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-primary text-[14px]">call</span>
+<p class="text-sm font-medium text-[#617589] dark:text-gray-400">090-1234-5678</p>
+</div>
+</div>
+</div>
+<button class="text-[#617589] dark:text-gray-400 p-1 rounded-full hover:bg-gray-100 dark:hover:bg-[#233040]">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="mt-1">
+<div class="flex justify-between items-center mb-1.5">
+<span class="text-xs font-semibold text-[#617589] dark:text-gray-400 uppercase tracking-wide">Contract Usage</span>
+<span class="text-xs font-bold text-primary">45 <span class="text-[#617589] font-normal">/ 50 items</span></span>
+</div>
+<div class="h-2 w-full rounded-full bg-[#f0f2f4] dark:bg-black/20 overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 90%"></div>
+</div>
+</div>
+</div>
+<div class="group relative flex flex-col gap-3 rounded-xl bg-white dark:bg-[#1A2633] p-4 shadow-sm ring-1 ring-black/5 dark:ring-white/10 transition-all hover:shadow-md">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-gray-100">
+<img alt="Portrait of John Smith" class="h-full w-full object-cover" data-alt="Portrait of a man looking to the side" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvzD_VYsbkkIpERAGOzo-u6lb0-M0smeRoSyh-puzwW1Pum6d_S08JmhKE7XCaXXVASvmRfncQ6fJiSq1pFXSv6WO9fOss_hfN7uD__8hxnO3uVcJYpMJSaUmuqEKJhkXvs-gC0aD66JRu_TIeQ--veR9_JegqqR2gjhQsB_WQ-LvKp9HQNcCQBG6cYtjFLcOm0uF8BqQNy3LXJjlbzx4W2k_p1D1f-0wMrPz29YQVGWgm5n7JIV0rkM2v-sggp2xSQ449AlTmF8M"/>
+</div>
+<div class="flex flex-col">
+<h3 class="text-base font-bold text-[#111418] dark:text-white leading-tight">John Smith</h3>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-primary text-[14px]">call</span>
+<p class="text-sm font-medium text-[#617589] dark:text-gray-400">080-9876-5432</p>
+</div>
+</div>
+</div>
+<button class="text-[#617589] dark:text-gray-400 p-1 rounded-full hover:bg-gray-100 dark:hover:bg-[#233040]">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="mt-1">
+<div class="flex justify-between items-center mb-1.5">
+<span class="text-xs font-semibold text-[#617589] dark:text-gray-400 uppercase tracking-wide">Contract Usage</span>
+<span class="text-xs font-bold text-primary">12 <span class="text-[#617589] font-normal">/ 30 items</span></span>
+</div>
+<div class="h-2 w-full rounded-full bg-[#f0f2f4] dark:bg-black/20 overflow-hidden">
+<div class="h-full rounded-full bg-green-500" style="width: 40%"></div>
+</div>
+</div>
+</div>
+<div class="group relative flex flex-col gap-3 rounded-xl bg-white dark:bg-[#1A2633] p-4 shadow-sm ring-1 ring-black/5 dark:ring-white/10 transition-all hover:shadow-md">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-gray-100">
+<div class="w-full h-full bg-purple-100 flex items-center justify-center text-purple-600 font-bold text-lg" data-alt="Initials avatar for Alice Brown">AB</div>
+</div>
+<div class="flex flex-col">
+<h3 class="text-base font-bold text-[#111418] dark:text-white leading-tight">Alice Brown</h3>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-primary text-[14px]">call</span>
+<p class="text-sm font-medium text-[#617589] dark:text-gray-400">070-5555-1234</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 bg-red-100 text-red-700 text-xs font-bold rounded-md">Expired</span>
+<button class="text-[#617589] dark:text-gray-400 p-1 rounded-full hover:bg-gray-100 dark:hover:bg-[#233040]">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<div class="mt-1 opacity-60">
+<div class="flex justify-between items-center mb-1.5">
+<span class="text-xs font-semibold text-[#617589] dark:text-gray-400 uppercase tracking-wide">Contract Usage</span>
+<span class="text-xs font-bold text-[#617589]">50 <span class="text-[#617589] font-normal">/ 50 items</span></span>
+</div>
+<div class="h-2 w-full rounded-full bg-[#f0f2f4] dark:bg-black/20 overflow-hidden">
+<div class="h-full rounded-full bg-gray-400" style="width: 100%"></div>
+</div>
+</div>
+</div>
+<div class="group relative flex flex-col gap-3 rounded-xl bg-white dark:bg-[#1A2633] p-4 shadow-sm ring-1 ring-black/5 dark:ring-white/10 transition-all hover:shadow-md">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-gray-100">
+<img alt="Portrait of Kenji Sato" class="h-full w-full object-cover" data-alt="Portrait of a smiling man with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcgHlYPCUVcO7Lq_RxPYJ6Pxn3XOVmlM7j4mjQRrf3mc57si2MsqADUyqlleHw6HsjxNNi4nvz-oMTWjC8wzzPIwwFmh2TthXghE9oESFS0LS17j3vGXZ-vD5tKEw7b4MCly6-B03IP8bj7q8vF6l_EcEZBStF6lJQH4SuXN1LT0SYBroqbN8HaDBbyUjqokSe15gQPFtOmgpc-NhK_34_cjLWKXTYo01HwtkW30sh3LK9s41iAcspMEk-MbPdEcjhF-OSCWPeeck"/>
+</div>
+<div class="flex flex-col">
+<h3 class="text-base font-bold text-[#111418] dark:text-white leading-tight">Kenji Sato</h3>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-primary text-[14px]">call</span>
+<p class="text-sm font-medium text-[#617589] dark:text-gray-400">090-2222-3333</p>
+</div>
+</div>
+</div>
+<button class="text-[#617589] dark:text-gray-400 p-1 rounded-full hover:bg-gray-100 dark:hover:bg-[#233040]">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="mt-1">
+<div class="flex justify-between items-center mb-1.5">
+<span class="text-xs font-semibold text-[#617589] dark:text-gray-400 uppercase tracking-wide">Contract Usage</span>
+<span class="text-xs font-bold text-primary">0 <span class="text-[#617589] font-normal">/ 20 items</span></span>
+</div>
+<div class="h-2 w-full rounded-full bg-[#f0f2f4] dark:bg-black/20 overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 2%"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed bottom-[88px] left-0 right-0 px-4 py-2 bg-gradient-to-t from-cloud-dancer via-cloud-dancer to-transparent dark:from-background-dark dark:via-background-dark pt-8 pointer-events-none z-30">
+<button class="pointer-events-auto w-full flex items-center justify-center gap-2 h-14 bg-primary hover:bg-blue-600 text-white font-bold rounded-xl shadow-lg shadow-primary/40 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">add</span>
+<span>Add New Member</span>
+</button>
+</div>
+<nav class="fixed bottom-0 left-0 right-0 z-40 h-[88px] bg-cloud-dancer dark:bg-background-dark border-t border-black/5 dark:border-white/10 pb-8 pt-3 flex items-start justify-around shadow-[0_-4px_20px_rgba(0,0,0,0.02)]">
+<button class="group flex flex-col items-center justify-center gap-1 w-20 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors p-1">
+<span class="material-symbols-outlined text-[#617589] dark:text-gray-400 text-2xl">post_add</span>
+<span class="text-[10px] font-medium text-[#617589] dark:text-gray-400">Order Entry</span>
+</button>
+<button class="group flex flex-col items-center justify-center gap-1 w-20 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors p-1">
+<span class="material-symbols-outlined text-[#617589] dark:text-gray-400 text-2xl">dashboard</span>
+<span class="text-[10px] font-medium text-[#617589] dark:text-gray-400">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 w-20 p-1">
+<span class="material-symbols-outlined text-primary text-2xl filled">groups</span>
+<span class="text-[10px] font-bold text-primary">Members</span>
+</button>
+</nav>
+
+</body></html>
